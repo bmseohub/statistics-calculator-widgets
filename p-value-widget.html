@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P-Value Widget</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:16px;color:#14213d}.box{max-width:440px;margin:auto;border:1px solid #d9dee7;border-radius:12px;padding:20px}label{display:block;margin:12px 0 6px;font-weight:600}input,select{width:100%;padding:10px;border:1px solid #b9c2d0;border-radius:8px;box-sizing:border-box;background:#fff}button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}.out{margin-top:16px;font-size:1.2rem;font-weight:800}.note{font-size:.85rem;color:#5b6577;margin-top:10px}a{color:#0b5cad}</style>
+</head>
+<body>
+<div class="box">
+  <h2>P-Value Calculator (z-score)</h2>
+  <label for="z">Z-score</label>
+  <input id="z" type="number" step="0.01" placeholder="e.g. 1.96">
+  <label for="tail">Test</label>
+  <select id="tail"><option value="two" selected>Two-tailed</option><option value="right">Right-tailed</option><option value="left">Left-tailed</option></select>
+  <button id="go">Calculate p-value</button>
+  <div class="out" id="out"></div>
+  <p class="note">T-test and chi-square p-values: <a href="https://mystatisticscalculator.com/p-value-calculator.html">mystatisticscalculator.com</a></p>
+</div>
+<script>
+function phi(z){const t=1/(1+0.2316419*Math.abs(z));const d=0.3989422804014327*Math.exp(-z*z/2);let p=d*t*(0.31938153+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p;}
+document.getElementById('go').addEventListener('click',()=>{const z=parseFloat(document.getElementById('z').value);const o=document.getElementById('out');if(isNaN(z)){o.textContent='Enter a z-score.';return;}const tail=document.getElementById('tail').value;let p;if(tail==='two')p=2*(1-phi(Math.abs(z)));else if(tail==='right')p=1-phi(z);else p=phi(z);o.textContent='p-value: '+p.toFixed(6);});
+</script>
+</body>
+</html>
