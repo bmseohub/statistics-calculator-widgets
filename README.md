@@ -26,3 +26,11 @@ Copy a widget file's contents into your page, or load it in an iframe:
 ## License
 
 MIT. Attribution appreciated but not required.
+
+## More free statistics tools
+
+- [IQR calculator — interquartile range and outliers](https://mystatisticscalculator.com/iqr-calculator.html)
+- [Histogram maker with frequency table](https://mystatisticscalculator.com/histogram-maker.html)
+- [Mean calculator](https://mystatisticscalculator.com/mean-calculator.html)
+- [Z-table calculator](https://mystatisticscalculator.com/z-table-calculator.html)
+- [T critical value calculator](https://mystatisticscalculator.com/t-critical-value-calculator.html)
